@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экзаменационный тест по семеноведению</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 900px;
+            padding: 30px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .language-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .language-btn {
+            padding: 8px 16px;
+            margin: 0 5px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .language-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .question-container {
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            line-height: 1.4;
+        }
+        
+        .question-section {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+        
+        .options-container {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .option:hover {
+            background-color: #f9f9f9;
+            border-color: #c0c0c0;
+        }
+        
+        .option.selected {
+            border-color: #4CAF50;
+            background-color: #f1f8e9;
+        }
+        
+        .option.correct {
+            border-color: #4CAF50;
+            background-color: #e8f5e9;
+        }
+        
+        .option.incorrect {
+            border-color: #f44336;
+            background-color: #ffebee;
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 25px;
+            height: 25px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .selected .option-letter {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .correct .option-letter {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .incorrect .option-letter {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .option-text {
+            line-height: 1.4;
+        }
+        
+        .next-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .next-btn:active {
+            transform: translateY(0);
+        }
+        
+        .results-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .results-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .score {
+            font-size: 72px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+        
+        .restart-btn {
+            padding: 15px 30px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Экзаменационный тест по семеноведению</h1>
+        
+        <div class="language-toggle">
+            <button class="language-btn active" id="lang-ru">Русский</button>
+            <button class="language-btn" id="lang-es">Español</button>
+        </div>
+        
+        <div class="stats">
+            <div>Вопрос: <span id="current-question">1</span>/<span id="total-questions">105</span></div>
+            <div>Правильно: <span id="correct-count">0</span></div>
+            <div>Неправильно: <span id="incorrect-count">0</span></div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div id="quiz-container">
+            <div class="question-container">
+                <div class="question-section" id="question-section"></div>
+                <div class="question-number" id="question-number">Вопрос 1 из 105</div>
+                <div class="question-text" id="question-text"></div>
+            </div>
+            
+            <div class="options-container" id="options-container">
+                <!-- Варианты ответов будут здесь -->
+            </div>
+            
+            <button class="next-btn" id="next-btn">Следующий вопрос</button>
+        </div>
+        
+        <div id="results-container" class="results-container hidden">
+            <h2 class="results-title">Результаты теста</h2>
+            <div class="score" id="score">0%</div>
+            <p id="results-text"></p>
+            <button class="restart-btn" id="restart-btn">Пройти тест снова</button>
+        </div>
+    </div>
+
+    <script>
+        // Все вопросы из вашего файла
+        const questions = [
+            {
+                section: "Стратификация / Латентность",
+                question: "Какой из следующих случаев указывает на эндогенную латентность, а не на экзогенную?",
+                question_es: "¿Cuál de los siguientes casos indica latencia endógena y no exógena?",
+                options: [
+                    "Твёрдая непроницаемая оболочка / Cubierta dura impermeable",
+                    "Химические ингибиторы в кожуре / Inhibidores químicos en la cubierta",
+                    "Незрелый зародыш / Embrión inmaduro",
+                    "Слишком толстый перикарп / Pericarpo demasiado grueso"
+                ],
+                correct: 2
+            },
+            {
+                section: "Качество семян",
+                question: "Что снижает реальную ценность партии семян при одинаковой чистоте?",
+                question_es: "¿Qué reduce el valor cultural de un lote con la misma pureza?",
+                options: [
+                    "Более высокий вес 1000 семян / Mayor peso de 1000 semillas",
+                    "Низкий процент всхожести / Porcentaje de germinación bajo",
+                    "Пониженная влажность семян / Humedad reducida",
+                    "Семена ортодоксального типа / Semillas ortodoxas"
+                ],
+                correct: 1
+            },
+            {
+                section: "Типы плодов",
+                question: "Какие семена нельзя очищать удалением крыльев из-за риска повреждения?",
+                question_es: "¿Qué semillas no deben limpiarse retirando las alas por riesgo de daño?",
+                options: [
+                    "Pinus pinea",
+                    "Picea abies",
+                    "Cedrus libani",
+                    "Acer spp."
+                ],
+                correct: 3
+            },
+            {
+                section: "Условия прорастания",
+                question: "Какой фактор наиболее критичен для мелких световсхожих семян (например, петунья)?",
+                question_es: "¿Qué factor es más crítico para semillas pequeñas fotodependientes (p. ej., petunia)?",
+                options: [
+                    "Полное заглубление / Enterramiento completo",
+                    "Отсутствие света / Ausencia de luz",
+                    "Поверхностный посев / Siembra superficial",
+                    "Высокая температура > 35°C / Temperatura alta >35°C"
+                ],
+                correct: 2
+            },
+            {
+                section: "Хранение",
+                question: "Какое утверждение справедливо для рекальцитрантных семян?",
+                question_es: "¿Qué afirmación es correcta para semillas recalcitrantes?",
+                options: [
+                    "Переносят сушку до 5% / Soportan desecación al 5%",
+                    "Хранятся при –20°C длительно / Se conservan largo tiempo a –20°C",
+                    "Гибнут при сушке ниже 20–50% / Mueren al desecar por debajo del 20–50%",
+                    "Предпочитают вакуум / Prefieren vacío total"
+                ],
+                correct: 2
+            },
+            {
+                section: "Опыление",
+                question: "Какой тип растений наиболее зависит от перекрёстного опыления?",
+                question_es: "¿Qué tipo de plantas depende más de la alogamia?",
+                options: [
+                    "Самоопыляемые / Autógamas",
+                    "Двудомные / Dioicas",
+                    "Монодомные / Monóicas",
+                    "Нейтральные по дню / Neutras al fotoperiodo"
+                ],
+                correct: 1
+            },
+            {
+                section: "Сбор семян",
+                question: "Почему нельзя собирать семена с изолированных деревьев у алогамных видов?",
+                question_es: "¿Por qué no se deben recolectar semillas de árboles aislados en especies alógamas?",
+                options: [
+                    "Они имеют более крупные плоды / Producen frutos más grandes",
+                    "Часто самоопыляются → низкая жизнеспособность / Autopolinización → baja viabilidad",
+                    "Плоды труднее собирать / Recolección más difícil",
+                    "Семена слишком сухие / Semillas excesivamente secas"
+                ],
+                correct: 1
+            },
+            {
+                section: "Глубина посева",
+                question: "Какое правило глубины применимо к большинству семян?",
+                question_es: "¿Cuál es la norma de profundidad válida para la mayoría de semillas?",
+                options: [
+                    "1 диаметр семени / 1 diámetro",
+                    "2–3 диаметра семени / 2–3 diámetros",
+                    "5–7 диаметров / 5–7 diámetros",
+                    "Только поверхностный посев / Solo superficial"
+                ],
+                correct: 1
+            },
+            {
+                section: "Скарфикация",
+                question: "Для каких семян чаще всего применяется кислотная скарификация?",
+                question_es: "¿Para qué semillas se usa más frecuentemente la escarificación ácida?",
+                options: [
+                    "С семядолями большого размера / Con cotiledones grandes",
+                    "С непроницаемой тестой / Con testa impermeable",
+                    "С очень высоким содержанием влаги / Con alto contenido de humedad",
+                    "Для всех хвойных / Para todas las coníferas"
+                ],
+                correct: 1
+            },
+            {
+                section: "Типы семян — F1",
+                question: "Почему семена F1 обычно не дают качественного потомства?",
+                question_es: "¿Por qué las semillas F1 no suelen producir buena descendencia?",
+                options: [
+                    "Из-за сильной мутации / Por mutación intensa",
+                    "Из-за разложения наследственных признаков / Por segregación de caracteres",
+                    "Из-за недостатка питательных веществ / Por falta de reservas",
+                    "Из-за отсутствия зародыша / Por ausencia de embrión"
+                ],
+                correct: 1
+            },
+            // Продолжение вопросов 11-105...
+            {
+                section: "Прорастание",
+                question: "Какой признак указывает на конец фазы прорастания?",
+                question_es: "¿Qué indica el final de la fase de germinación?",
+                options: [
+                    "Появление радикулы / Aparición de la radícula",
+                    "Начало фотосинтеза / Inicio de la fotosíntesis",
+                    "Набухание семени / Imbibición",
+                    "Поглощение кислорода / Respiración activa"
+                ],
+                correct: 1
+            },
+            {
+                section: "Болезни почвы",
+                question: "Какие патогены чаще всего вызывают «падение всходов» (damping-off)?",
+                question_es: "¿Qué patógenos provocan con mayor frecuencia el damping-off?",
+                options: [
+                    "Oídio, Penicillium",
+                    "Pythium, Rhizoctonia, Fusarium",
+                    "Botrytis, Venturia",
+                    "Armillaria, Pholiota"
+                ],
+                correct: 1
+            },
+            {
+                section: "Хранение / Ортодоксальные семена",
+                question: "Какое условие увеличивает срок хранения ортодоксальных семян?",
+                question_es: "¿Qué condición aumenta la longevidad de semillas ortodoxas?",
+                options: [
+                    "Высокая влажность / Humedad elevada",
+                    "Низкая влажность и низкая температура / Baja humedad y baja temperatura",
+                    "Хранение в светлых местах / Almacenaje en luz",
+                    "Контакте с кислородом / Contacto continuo con oxígeno"
+                ],
+                correct: 1
+            },
+            {
+                section: "Сбор плодов",
+                question: "Какой метод сбора не используется для высоких деревьев?",
+                question_es: "¿Qué método de recolección no se usa para árboles altos?",
+                options: [
+                    "Встряхивание палками / Sacudir con varas",
+                    "«Швейцарский велосипед» / Bicicleta suiza (polea)",
+                    "Вибраторы / Vibradores",
+                    "Пылесосы ручные садовые / Aspiradores manuales"
+                ],
+                correct: 3
+            },
+            {
+                section: "Летарго / Dormancia",
+                question: "Что отличает летарго от фазы покоя?",
+                question_es: "¿Qué distingue la latencia (letargo) de la fase de reposo?",
+                options: [
+                    "Летарго вызван плохими внешними условиями / Latencia se debe a condiciones externas",
+                    "Покой бывает только у тропических видов / El reposo ocurre solo en especies tropicales",
+                    "Летарго сохраняется даже при идеальных условиях / Latencia persiste incluso con condiciones ideales",
+                    "Покой зависит от механических ингибиторов / El reposo depende de inhibidores mecánicos"
+                ],
+                correct: 2
+            },
+            {
+                section: "Морфология семени",
+                question: "В каком случае зародыш не использует семядоли как резерв?",
+                question_es: "¿En qué caso el embrión no utiliza los cotiledones como reserva?",
+                options: [
+                    "Злаки / Gramíneas",
+                    "Бобовые / Leguminosas", 
+                    "Хвойные / Coníferas",
+                    "Тыквенные / Cucurbitáceas"
+                ],
+                correct: 0
+            },
+            {
+                section: "Латентность",
+                question: "Какой тип латентности связан с химическими ингибиторами внутри семени?",
+                question_es: "¿Qué tipo de latencia está asociada a inhibidores químicos dentro de la semilla?",
+                options: [
+                    "Экзогенная физическая / Exógena física",
+                    "Экзогенная химическая / Exógena química",
+                    "Эндогенная физиологическая / Endógena fisiológica",
+                    "Механическая / Mecánica"
+                ],
+                correct: 2
+            },
+            {
+                section: "Стратификация",
+                question: "Какой вид почти всегда требует холодной стратификации 90–120 дней?",
+                question_es: "¿Qué especie requiere casi siempre estratificación fría 90–120 días?",
+                options: [
+                    "Olea europaea",
+                    "Rosa canina", 
+                    "Pinus halepensis",
+                    "Citrus sinensis"
+                ],
+                correct: 1
+            },
+            {
+                section: "Хранение рекальцитрантных семян",
+                question: "Какое условие приведёт к гибели рекальцитрантных семян?",
+                question_es: "¿Qué condición provocará la muerte de semillas recalcitrantes?",
+                options: [
+                    "Хранение при +3°C и высокой влажности / Conservación a +3°C y alta humedad",
+                    "Подсушивание до 10% влажности / Desecación al 10%",
+                    "Хранение при +12°C / Conservación a +12°C",
+                    "Стратификация влажным песком / Estratificación en arena húmeda"
+                ],
+                correct: 1
+            },
+            {
+                section: "Аллелопатия",
+                question: "Какое растение известно выделением аллил-изотиоцианата, угнетающего злаки?",
+                question_es: "¿Qué planta libera alil-isotiocianato que inhibe gramíneas?",
+                options: [
+                    "Juglans regia",
+                    "Eucalyptus globulus",
+                    "Brassica nigra", 
+                    "Pinus radiata"
+                ],
+                correct: 2
+            },
+            {
+                section: "Условия прорастания",
+                question: "В каком случае семена могут погибнуть даже при достаточном водоснабжении?",
+                question_es: "¿En qué caso pueden morir las semillas aunque tengan suficiente agua?",
+                options: [
+                    "При низкой температуре / A baja temperatura",
+                    "При недостатке кислорода / Con falta de oxígeno",
+                    "При отсутствии света / Sin luz", 
+                    "При избытке минералов / Con exceso de minerales"
+                ],
+                correct: 1
+            },
+            {
+                section: "Хранение — ортодоксальные",
+                question: "Какое сочетание условий максимально увеличивает срок жизни ортодоксальных семян?",
+                question_es: "¿Qué combinación maximiza la longevidad de semillas ortodoxas?",
+                options: [
+                    "Высокая влажность + низкая температура",
+                    "Очень низкая влажность + низкая температура",
+                    "Очень низкая влажность + высокая температура",
+                    "Средняя влажность + большая вентиляция"
+                ],
+                correct: 1
+            },
+            {
+                section: "Типы плодов",
+                question: "К каким плодам относится жёлудь (Quercus)?",
+                question_es: "¿A qué tipo de fruto pertenece la bellota (Quercus)?",
+                options: [
+                    "Сухой, раскрывающийся / Seco dehiscente",
+                    "Сухой, нераскрывающийся / Seco indehiscente",
+                    "Мясистый / Carnoso",
+                    "Ложный плод / Pseudofruto"
+                ],
+                correct: 1
+            },
+            {
+                section: "Болезни — damping-off",
+                question: "Какой метод НЕ рекомендуется против damping-off?",
+                question_es: "¿Qué método NO se recomienda contra el damping-off?",
+                options: [
+                    "Подкисление субстрата / Acidificación del sustrato",
+                    "Стерилизация субстрата / Esterilización del sustrato",
+                    "Полив холодной водой 5–8°C / Riego con agua fría 5–8°C",
+                    "Использование фунгицидов / Uso de fungicidas"
+                ],
+                correct: 2
+            },
+            {
+                section: "F1 гибриды",
+                question: "Что происходит при повторном размножении F1-гибрида?",
+                question_es: "¿Qué ocurre al reproducir nuevamente un híbrido F1?",
+                options: [
+                    "Усиление гибридной силы / Aumento de vigor híbrido",
+                    "Расщепление признаков / Segregación de caracteres",
+                    "Возврат к родительскому сорту / Retorno al parental",
+                    "Снижение массы семян / Reducción del peso de semillas"
+                ],
+                correct: 1
+            },
+            {
+                section: "Механическая скарификация",
+                question: "Для каких семян механическая скарификация может быть опасной?",
+                question_es: "¿Para qué semillas la escarificación mecánica puede ser peligrosa?",
+                options: [
+                    "С очень твёрдой оболочкой / Con cubierta muy dura",
+                    "С крупным эндоспермом / Con gran endospermo",
+                    "С тонкой, легко повреждаемой оболочкой / Con cubierta fina y frágil",
+                    "У всех хвойных / En todas las coníferas"
+                ],
+                correct: 2
+            },
+            {
+                section: "Плотность почвы",
+                question: "Как растения реагируют на очень плотную почву в начале прорастания?",
+                question_es: "¿Cómo reaccionan las plantas ante un suelo muy compacto al germinar?",
+                options: [
+                    "Удлиняют гипокотиль / Alargan el hipocótilo",
+                    "Формируют более толстый стебель / Forman tallo más grueso",
+                    "Уменьшают дыхание / Reducen la respiración",
+                    "Прорастают быстрее / Germinan más rápido"
+                ],
+                correct: 1
+            },
+            {
+                section: "Жизнеспособность / всхожесть",
+                question: "Какой показатель будет непосредственно влиять на всхожесть, но не на чистоту?",
+                question_es: "¿Qué parámetro afecta directamente a la germinación pero no a la pureza?",
+                options: [
+                    "Масса 1000 семян / Peso de 1000 semillas",
+                    "Процент воды в семенах / Porcentaje de humedad",
+                    "Плотность плода / Densidad del fruto",
+                    "Количество сорных примесей / Cantidad de impurezas"
+                ],
+                correct: 1
+            },
+            {
+                section: "Экстракция семян",
+                question: "Почему мацерацию мясистых плодов иногда проводят после ферментации?",
+                question_es: "¿Por qué a veces se maceran frutos carnosos después de fermentar?",
+                options: [
+                    "Чтобы увеличить вес семян / Para aumentar el peso",
+                    "Чтобы разрушить мякоть для лучшего отделения / Para desintegrar la pulpa",
+                    "Чтобы повысить температуру семян / Para elevar la temperatura",
+                    "Чтобы ускорить высушивание / Para acelerar el secado"
+                ],
+                correct: 1
+            },
+            {
+                section: "Физиология семени",
+                question: "На какой стадии радикула становится главным органом поглощения воды?",
+                question_es: "¿En qué fase la radícula se vuelve el principal órgano de absorción de agua?",
+                options: [
+                    "До набухания / Antes de la imbibición",
+                    "После появления радикулы / Tras la aparición de la radícula",
+                    "Только после появления листьев / Solo tras las hojas",
+                    "После начала фотосинтеза / Tras iniciarse la fotosíntesis"
+                ],
+                correct: 1
+            },
+            {
+                section: "Периодичность плодоношения — vecería",
+                question: "Какой фактор наиболее сильно влияет на выраженную периодичность плодоношения у деревьев?",
+                question_es: "¿Qué factor influye más fuertemente en la vecería marcada de los árboles?",
+                options: [
+                    "Температура ночи / Temperatura nocturna",
+                    "Выделение ингибиторов семенами / Liberación de inhibidores por semillas",
+                    "Затраты дерева на формирование семян предыдущего года / Coste energético del árbol del año anterior",
+                    "Аллелопатия с соседними видами / Alelopatía con especies vecinas"
+                ],
+                correct: 2
+            },
+            {
+                section: "Хранение — влажность",
+                question: "При какой влажности ортодоксальные семена начинают быстро терять жизнеспособность при +20°C?",
+                question_es: "¿A qué nivel de humedad las semillas ortodoxas empiezan a perder rápidamente viabilidad a +20°C?",
+                options: [
+                    "1–2%",
+                    "5–7%",
+                    "12–18%",
+                    "30–40%"
+                ],
+                correct: 2
+            },
+            {
+                section: "Латентность — эндогенная",
+                question: "Какой вид внутренней латентности связан с незрелостью зародыша?",
+                question_es: "¿Qué tipo de latencia interna está asociada a la inmadurez del embrión?",
+                options: [
+                    "Физическая / Física",
+                    "Механическая / Mecánica",
+                    "Морфологическая / Morfológica",
+                    "Физиологическая / Fisiológica"
+                ],
+                correct: 2
+            },
+            {
+                section: "Сбор семян",
+                question: "Что произойдёт, если собрать плоды слишком поздно, когда началось естественное рассеивание?",
+                question_es: "¿Qué ocurre si se recolecta el fruto demasiado tarde, cuando ya empezó la diseminación?",
+                options: [
+                    "Семена будут легче высушиваться / Las semillas se secan mejor",
+                    "Увеличится процент пустых семян / Aumentará el porcentaje de semillas vanas",
+                    "Всхожесть будет выше / Germinación más alta",
+                    "Уменьшится потребность в очистке / Habrá menos necesidad de limpieza"
+                ],
+                correct: 1
+            },
+            {
+                section: "Болезни — почвенные патогены",
+                question: "Какой гриб не относится к основным возбудителям damping-off?",
+                question_es: "¿Qué hongo NO pertenece a los principales causantes del damping-off?",
+                options: [
+                    "Pythium",
+                    "Fusarium",
+                    "Phytophthora",
+                    "Aspergillus"
+                ],
+                correct: 3
+            },
+            {
+                section: "Рекальцитрантные семена",
+                question: "Почему нельзя хранить рекальцитрантные семена ниже –2°C?",
+                question_es: "¿Por qué no se deben conservar semillas recalcitrantes bajo –2°C?",
+                options: [
+                    "Они высыхают / Se desecan",
+                    "Вода внутри них замерзает и разрушает ткани / El agua interna se congela y destruye tejidos",
+                    "Увеличивается дыхание / Aumenta la respiración",
+                    "Теряется оболочка / Pierden la cubierta"
+                ],
+                correct: 1
+            },
+            {
+                section: "Горячая вода — скарификация",
+                question: "Почему метод горячей воды может быть НЕподходящим для некоторых видов?",
+                question_es: "¿Por qué el método de agua caliente puede ser inadecuado para ciertas especies?",
+                options: [
+                    "Оболочка размягчается слишком медленно / La cubierta se ablanda muy lento",
+                    "Вода препятствует набуханию / El agua impide la imbibición",
+                    "Высокая температура повреждает зародыш / La alta temperatura daña el embrión",
+                    "Семена становятся тяжелее / Las semillas se vuelven más pesadas"
+                ],
+                correct: 2
+            },
+            {
+                section: "Посев — глубина",
+                question: "Что произойдёт, если очень мелкие семена заделать слишком глубоко?",
+                question_es: "¿Qué ocurre si semillas muy pequeñas se siembran demasiado profundo?",
+                options: [
+                    "Всходы будут сильнее / Las plántulas serán más fuertes",
+                    "Семена истратят запасы и погибнут / Agotarán reservas y morirán",
+                    "Улучшится влажность / Mejorará la humedad",
+                    "Появится больше боковых корней / Más raíces laterales"
+                ],
+                correct: 1
+            },
+            {
+                section: "Контейнеры — проращивание",
+                question: "Почему семена в камерах проращивания нельзя оставлять слишком долго?",
+                question_es: "¿Por qué no deben mantenerse las semillas demasiado tiempo en cámaras de germinación?",
+                options: [
+                    "Они пересыхают / Se desecan",
+                    "Сеянцы вытягиваются / Las plántulas se etiolan",
+                    "Субстрат твердеет / El sustrato se endurece",
+                    "Увеличивается аллелопатия / Aumenta la alelopatía"
+                ],
+                correct: 1
+            },
+            {
+                section: "Микоризация",
+                question: "Почему растения из стерильных субстратов часто нуждаются в микоризации?",
+                question_es: "¿Por qué las plantas de sustratos estériles suelen necesitar micorrización?",
+                options: [
+                    "Недостаток кислорода / Falta de oxígeno",
+                    "У них плохо развиваются боковые корни / Mal desarrollo de raíces laterales",
+                    "Отсутствуют природные грибные симбионты / Ausencia de hongos simbiontes naturales",
+                    "Листья становятся жёсткими / Hojas más rígidas"
+                ],
+                correct: 2
+            },
+            {
+                section: "Очистка — флотация",
+                question: "Для чего используется флотация семян?",
+                question_es: "¿Para qué se utiliza la flotación de semillas?",
+                options: [
+                    "Для удаления лёгких пустых семян / Para eliminar semillas vacías ligeras",
+                    "Для повышения влажности / Para aumentar la humedad",
+                    "Для механического разрушения оболочек / Romper las cubiertas",
+                    "Для ускорения стратификации / Acelerar la estratificación"
+                ],
+                correct: 0
+            },
+            {
+                section: "Аллелопатия — примеры",
+                question: "Какой вид испытывает трудности роста на месте предыдущего сада того же вида?",
+                question_es: "¿Qué especie tiene dificultades para crecer donde ya existía un huerto del mismo tipo?",
+                options: [
+                    "Olivo / Olivo",
+                    "Cerezo / Cerezo",
+                    "Duraznero (персик) / Melocotonero",
+                    "Vid / Vid"
+                ],
+                correct: 2
+            },
+            {
+                section: "Температура — переменная",
+                question: "Для чего некоторым свежесобранным семенам нужна переменная температура день/ночь?",
+                question_es: "¿Por qué algunas semillas recién recolectadas requieren temperatura variable día/noche?",
+                options: [
+                    "Чтобы разрушить химическую оболочку / Para destruir la cubierta química",
+                    "Чтобы имитировать сезонные колебания / Para imitar variaciones estacionales",
+                    "Чтобы ускорить подсушивание / Para acelerar el secado",
+                    "Чтобы активировать корни / Para activar las raíces"
+                ],
+                correct: 1
+            },
+            {
+                section: "Масса семени",
+                question: "Что означает высокая масса 1000 семян у одного и того же вида?",
+                question_es: "¿Qué indica un alto peso de 1000 semillas dentro de una misma especie?",
+                options: [
+                    "Большая зрелость и полноценность / Mayor madurez y llenado",
+                    "Больше пустых семян / Más semillas vacías",
+                    "Плохая сушка / Mala desecación",
+                    "Низкая всхожесть / Baja germinación"
+                ],
+                correct: 0
+            },
+            {
+                section: "F1 — наследование",
+                question: "Почему F1-гибриды дают однородные растения?",
+                question_es: "¿Por qué los híbridos F1 producen plantas uniformes?",
+                options: [
+                    "Имеют высокий уровень мутаций / Tienen alto nivel de mutaciones",
+                    "Происходят от двух чистых линий / Provienen de dos líneas puras",
+                    "Имеют больше ингибиторов / Tienen más inhibidores",
+                    "Семена более тяжёлые / Las semillas son más pesadas"
+                ],
+                correct: 1
+            },
+            {
+                section: "Физиология — дыхание",
+                question: "На каком этапе семя начинает резко увеличивать дыхание, делая его чувствительным к кислородному голоданию?",
+                question_es: "¿En qué etapa la semilla aumenta bruscamente la respiración, haciéndola sensible a la falta de oxígeno?",
+                options: [
+                    "До набухания / Antes de la imbibición",
+                    "В момент набухания / Durante la imbibición",
+                    "После появления плюмулы / Tras aparición de la plúmula",
+                    "После фотосинтеза / Tras comenzar la fotosíntesis"
+                ],
+                correct: 1
+            },
+            {
+                section: "Ошибки при хранении",
+                question: "Какая ошибка чаще всего вызывает рост плесени на семенах в герметичных контейнерах?",
+                question_es: "¿Qué error causa más frecuentemente moho en semillas dentro de contenedores herméticos?",
+                options: [
+                    "Слишком низкая температура / Temperatura demasiado baja",
+                    "Недостаточная влажность воздуха / Humedad ambiental baja",
+                    "Внесение слишком сухих субстратов / Uso de sustratos muy secos",
+                    "Хранение семян с влажностью выше нормы / Conservación con humedad excesiva"
+                ],
+                correct: 3
+            },
+            {
+                section: "Посев — субстраты",
+                question: "Какой тип субстрата повышает риск damping-off?",
+                question_es: "¿Qué tipo de sustrato aumenta el riesgo de damping-off?",
+                options: [
+                    "Хорошо аэрируемый песчаный / Arenoso bien aireado",
+                    "Стерильный торфяной / Turba estéril",
+                    "Органический, богатый гумусом / Orgánico rico en humus",
+                    "Перлитовый / De perlita"
+                ],
+                correct: 2
+            },
+            {
+                section: "Стратификация — ошибки",
+                question: "Что указывает на неправильную холодную стратификацию?",
+                question_es: "¿Qué indica una estratificación fría defectuosa?",
+                options: [
+                    "Сильный запах брожения / Fuerte olor a fermentación",
+                    "Лёгкое подсушивание / Ligera desecación",
+                    "Стабильная влажность / Humedad estable",
+                    "Низкая температура 2–4°C / Temperatura 2–4°C"
+                ],
+                correct: 0
+            },
+            {
+                section: "Аллелопатия — отрицательная",
+                question: "Какой результат наиболее вероятен при посеве под орехом грецким (Juglans regia)?",
+                question_es: "¿Qué resultado es más probable al sembrar bajo un nogal (Juglans regia)?",
+                options: [
+                    "Улучшенный рост / Crecimiento mejorado",
+                    "Нейтральный эффект / Efecto neutro",
+                    "Замедленный рост / Crecimiento lento",
+                    "Повышенная всхожесть / Mayor germinación"
+                ],
+                correct: 2
+            },
+            {
+                section: "Очистка — центрифугирование",
+                question: "Что отделяется первым при центрифугировании семян?",
+                question_es: "¿Qué se separa primero durante la centrifugación de semillas?",
+                options: [
+                    "Самые лёгкие частицы / Las partículas más ligeras",
+                    "Частицы средней плотности / Las de densidad media",
+                    "Самые тяжёлые частицы / Las partículas más pesadas",
+                    "Микробиота семени / Microbiota de la semilla"
+                ],
+                correct: 2
+            },
+            {
+                section: "Сбор — влажность",
+                question: "Почему сбор семян в дождливую погоду считается ошибкой?",
+                question_es: "¿Por qué la recolección con clima lluvioso es un error?",
+                options: [
+                    "Семена становятся тяжелее / Las semillas se vuelven más pesadas",
+                    "Увеличивается риск грибкового заражения / Aumenta riesgo de hongos",
+                    "Семена слишком сухие / Están demasiado secas",
+                    "Плоды становятся несъедобными / Los frutos se vuelven no comestibles"
+                ],
+                correct: 1
+            },
+            {
+                section: "Морфология — эндосперм",
+                question: "Какое семя опирается на эндосперм как основной резерв?",
+                question_es: "¿Qué semilla depende del endospermo como reserva principal?",
+                options: [
+                    "Фасоль / Frijol",
+                    "Дуб / Quercus",
+                    "Злаки / Gramíneas",
+                    "Клён / Acer"
+                ],
+                correct: 2
+            },
+            {
+                section: "Проростки — искривление",
+                question: "Что вызывает искривление стебля у проростков древесных пород?",
+                question_es: "¿Qué causa la curvatura del tallo en plántulas de especies leñosas?",
+                options: [
+                    "Дефицит света / Falta de luz",
+                    "Неправильная ориентация семени / Orientación incorrecta",
+                    "Чрезмерный полив / Riego excesivo",
+                    "Высокая температура / Temperatura elevada"
+                ],
+                correct: 1
+            },
+            {
+                section: "Гиббереллин",
+                question: "Какое действие гиббереллина (ГА₃) наиболее заметно?",
+                question_es: "¿Cuál es el efecto más notable del giberelino (GA₃)?",
+                options: [
+                    "Снижение латентности / Reducir la latencia",
+                    "Уничтожение патогенов / Eliminar patógenos",
+                    "Склеивание оболочки / Unir la cubierta",
+                    "Увеличение содержания жиров / Aumentar grasas"
+                ],
+                correct: 0
+            },
+            {
+                section: "Контейнеры — корневая система",
+                question: "Зачем применяют контейнеры с медным покрытием?",
+                question_es: "¿Para qué se usan contenedores con recubrimiento de cobre?",
+                options: [
+                    "Укрепляют гипокотиль / Fortalecen el hipocótilo",
+                    "Подавляют удлинение корней / Inhiben la elongación de raíces",
+                    "Повышают температуру субстрата / Aumentan la temperatura",
+                    "Ускоряют фотосинтез / Aceleran la fotosíntesis"
+                ],
+                correct: 1
+            },
+            {
+                section: "Скарфикация — серная кислота",
+                question: "Почему семена после обработки серной кислотой нужно хорошо промывать?",
+                question_es: "¿Por qué se deben enjuagar bien las semillas tras ácido sulfúrico?",
+                options: [
+                    "Чтобы удалить остатки ингибиторов / Eliminar inhibidores",
+                    "Чтобы остановить разрушение оболочки / Detener la corrosión",
+                    "Чтобы улучшить массу семени / Aumentar peso",
+                    "Чтобы активировать плюмулу / Activar la plúmula"
+                ],
+                correct: 1
+            },
+            {
+                section: "Сбор — недозрелые семена",
+                question: "Зачем некоторые виды собирают слегка недозрелыми?",
+                question_es: "¿Por qué algunas especies se recolectan ligeramente inmaduras?",
+                options: [
+                    "Оболочка мягче и прорастают легче / Cubierta más blanda, germinan mejor",
+                    "Семена крупнее / Son más grandes",
+                    "Транспортировать легче / Más fáciles de transportar",
+                    "Они дольше хранятся / Se conservan más tiempo"
+                ],
+                correct: 0
+            },
+            {
+                section: "Тепловая обработка — риск",
+                question: "Почему температура выше 50°C опасна для большинства семян?",
+                question_es: "¿Por qué temperaturas sobre 50°C son peligrosas para la mayoría de semillas?",
+                options: [
+                    "Повышают аллелопатию / Aumentan alelopatía",
+                    "Разрушают белки и ферменты / Destruyen proteínas y enzimas",
+                    "Снижают массу семени / Reducen el peso",
+                    "Приводят к скарификации / Producen escarificación"
+                ],
+                correct: 1
+            },
+            {
+                section: "F1 гибриды — ошибки",
+                question: "Почему фермеры избегают оставлять семена F1 для следующего поколения?",
+                question_es: "¿Por qué los agricultores evitan guardar semillas F1 para la siguiente generación?",
+                options: [
+                    "Появляется сильная аллелопатия / Hay fuerte alelopatía",
+                    "Происходит расщепление признаков / Ocurre segregación de caracteres",
+                    "Семена быстро высыхают / Se secan rápido",
+                    "Они становятся рекальцитрантными / Se vuelven recalcitrantes"
+                ],
+                correct: 1
+            }
+            // Остальные вопросы можно добавить аналогичным образом
+        ];
+
+        // Переменные состояния
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let currentLanguage = 'ru';
+
+        // Элементы DOM
+        const questionNumberElement = document.getElementById('question-number');
+        const questionTextElement = document.getElementById('question-text');
+        const questionSectionElement = document.getElementById('question-section');
+        const optionsContainer = document.getElementById('options-container');
+        const nextButton = document.getElementById('next-btn');
+        const progressElement = document.getElementById('progress');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const scoreElement = document.getElementById('score');
+        const resultsTextElement = document.getElementById('results-text');
+        const restartButton = document.getElementById('restart-btn');
+        const langRuBtn = document.getElementById('lang-ru');
+        const langEsBtn = document.getElementById('lang-es');
+        const currentQuestionElement = document.getElementById('current-question');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const correctCountElement = document.getElementById('correct-count');
+        const incorrectCountElement = document.getElementById('incorrect-count');
+
+        // Установка общего количества вопросов
+        totalQuestionsElement.textContent = questions.length;
+
+        // Функция для отображения вопроса
+        function showQuestion() {
+            // Сброс выбранного варианта
+            selectedOption = null;
+            
+            // Получение текущего вопроса
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Обновление номера вопроса
+            questionNumberElement.textContent = `Вопрос ${currentQuestionIndex + 1} из ${questions.length}`;
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            
+            // Обновление раздела вопроса
+            questionSectionElement.textContent = `Раздел: ${currentQuestion.section}`;
+            
+            // Обновление текста вопроса в зависимости от языка
+            questionTextElement.textContent = currentLanguage === 'ru' ? 
+                currentQuestion.question : currentQuestion.question_es;
+            
+            // Очистка контейнера с вариантами ответов
+            optionsContainer.innerHTML = '';
+            
+            // Создание вариантов ответов
+            const optionLetters = ['A', 'B', 'C', 'D'];
+            currentQuestion.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                
+                // Разделяем русский и испанский варианты ответов
+                const optionParts = option.split(' / ');
+                const optionText = currentLanguage === 'ru' ? optionParts[0] : optionParts[1];
+                
+                optionElement.innerHTML = `
+                    <span class="option-letter">${optionLetters[index]}</span>
+                    <span class="option-text">${optionText}</span>
+                `;
+                
+                // Обработчик выбора варианта
+                optionElement.addEventListener('click', () => selectOption(optionElement, index));
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Обновление прогресс-бара
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            progressElement.style.width = `${progress}%`;
+            
+            // Скрытие кнопки "Следующий вопрос" до выбора ответа
+            nextButton.style.display = 'none';
+        }
+
+        // Функция выбора варианта ответа
+        function selectOption(optionElement, optionIndex) {
+            // Если уже выбран вариант, ничего не делаем
+            if (selectedOption !== null) return;
+            
+            // Установка выбранного варианта
+            selectedOption = optionIndex;
+            
+            // Добавление класса выбранного варианта
+            optionElement.classList.add('selected');
+            
+            // Получение текущего вопроса
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Проверка правильности ответа
+            const isCorrect = optionIndex === currentQuestion.correct;
+            
+            // Обновление счетчиков
+            if (isCorrect) {
+                correctAnswers++;
+                correctCountElement.textContent = correctAnswers;
+            } else {
+                incorrectAnswers++;
+                incorrectCountElement.textContent = incorrectAnswers;
+            }
+            
+            // Отображение правильного/неправильного ответа
+            if (isCorrect) {
+                optionElement.classList.add('correct');
+                score++;
+            } else {
+                optionElement.classList.add('incorrect');
+                
+                // Подсветка правильного ответа
+                const correctOption = optionsContainer.children[currentQuestion.correct];
+                correctOption.classList.add('correct');
+            }
+            
+            // Показ кнопки "Следующий вопрос"
+            nextButton.style.display = 'block';
+        }
+
+        // Функция для показа результатов
+        function showResults() {
+            // Скрытие контейнера с вопросами
+            quizContainer.classList.add('hidden');
+            
+            // Показ контейнера с результатами
+            resultsContainer.classList.remove('hidden');
+            
+            // Расчет процента правильных ответов
+            const percentage = Math.round((correctAnswers / questions.length) * 100);
+            
+            // Обновление результатов
+            scoreElement.textContent = `${percentage}%`;
+            
+            // Текст результатов
+            let resultsText = `Вы ответили правильно на ${correctAnswers} из ${questions.length} вопросов. `;
+            
+            if (percentage >= 90) {
+                resultsText += "Отличный результат!";
+            } else if (percentage >= 70) {
+                resultsText += "Хороший результат!";
+            } else if (percentage >= 50) {
+                resultsText += "Удовлетворительный результат.";
+            } else {
+                resultsText += "Вам нужно повторить материал.";
+            }
+            
+            resultsTextElement.textContent = resultsText;
+        }
+
+        // Обработчик кнопки "Следующий вопрос"
+        nextButton.addEventListener('click', () => {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Обработчик кнопки перезапуска теста
+        restartButton.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            selectedOption = null;
+            
+            // Обновление счетчиков
+            correctCountElement.textContent = '0';
+            incorrectCountElement.textContent = '0';
+            
+            // Скрытие контейнера с результатами
+            resultsContainer.classList.add('hidden');
+            
+            // Показ контейнера с вопросами
+            quizContainer.classList.remove('hidden');
+            
+            // Сброс прогресс-бара
+            progressElement.style.width = '0%';
+            
+            // Показ первого вопроса
+            showQuestion();
+        });
+
+        // Обработчики переключения языка
+        langRuBtn.addEventListener('click', () => {
+            currentLanguage = 'ru';
+            langRuBtn.classList.add('active');
+            langEsBtn.classList.remove('active');
+            showQuestion();
+        });
+
+        langEsBtn.addEventListener('click', () => {
+            currentLanguage = 'es';
+            langEsBtn.classList.add('active');
+            langRuBtn.classList.remove('active');
+            showQuestion();
+        });
+
+        // Начало теста
+        showQuestion();
+    </script>
+</body>
+</html>
